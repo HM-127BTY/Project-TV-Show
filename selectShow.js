@@ -5,7 +5,7 @@ export function selectShow(showList) {
   const selectShow = document.getElementById("select-show");
 
   showList.sort((a, b) => {
-    a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+    return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
   });
 
   showList.forEach((show) => {
