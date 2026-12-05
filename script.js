@@ -1,20 +1,13 @@
-import { searchEpisode } from "./searchEpisode.js";
-import { selectEpisode } from "./selectEpisode.js";
+import { fetchData } from "./api.js";
+import { selectShow } from "./selectShow.js";
 function setup() {
-  fetch("https://api.tvmaze.com/shows/82/episodes")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Failed to load episodes");
-      }
-      return response.json();
-    })
-    .then((episodes) => {
-      makePageForEpisodes(episodes);
-      searchEpisode(episodes);
-      selectEpisode(episodes);
+  fetchData("https://api.tvmaze.com/shows")
+    .then((shows) => {
+      selectShow(shows);
     })
     .catch((error) => {
-      alert("Sorry, we couldn't load the episodes.");
+      console.error(error);
+      alert("Sorry, we couldn't load the shows.");
     });
 }
 
@@ -43,10 +36,11 @@ export function makePageForEpisodes(episodeList) {
     filmRuntime.textContent = `Runtime: ${episode.runtime} min`;
     filmCard.appendChild(filmRuntime);
     const filmImage = document.createElement("img");
-    filmImage.src = episode.image.medium;
-    // Alt added
-    filmImage.alt = episode.name;
-    filmCard.appendChild(filmImage);
+    if (episode.image) {
+      filmImage.src = episode.image.medium;
+      filmImage.alt = episode.name;
+      filmCard.appendChild(filmImage);
+    }
     // Added belows (You forgot about summary Hugh)
     const filmSummary = document.createElement("p");
     filmSummary.innerHTML = episode.summary;

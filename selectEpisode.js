@@ -2,6 +2,7 @@ import { makePageForEpisodes } from "./script.js";
 
 export function selectEpisode(episodeList) {
   const selectBar = document.getElementById("select-episode");
+  selectBar.innerHTML = `<option value="all">All episodes</option>`;
 
   episodeList.forEach((film) => {
     const option = document.createElement("option");
@@ -13,7 +14,7 @@ export function selectEpisode(episodeList) {
     selectBar.appendChild(option);
   });
 
-  selectBar.addEventListener("change", () => {
+  selectBar.onchange = () => {
     const selectedValue = selectBar.value;
 
     if (selectedValue === "all") {
@@ -24,5 +25,5 @@ export function selectEpisode(episodeList) {
       });
       makePageForEpisodes(filteredEpisode);
     }
-  });
+  };
 }
