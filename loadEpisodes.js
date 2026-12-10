@@ -4,6 +4,9 @@ import { searchEpisode } from "./searchEpisode.js";
 import { selectEpisode } from "./selectEpisode.js";
 
 export function loadEpisodes(showId) {
+  const root = document.getElementById("root");
+  root.textContent =
+    "We are finding your shows now, time to get the popcorn ready! 🍿";
   fetchData(`https://api.tvmaze.com/shows/${showId}/episodes`)
     .then((episodes) => {
       if (document.getElementById("select-show").value !== String(showId)) {
@@ -15,7 +18,6 @@ export function loadEpisodes(showId) {
     })
     .catch((error) => {
       console.error(error);
-      const root = document.getElementById("root");
       root.textContent = "Sorry, we couldn't load the episodes.";
     });
 }
