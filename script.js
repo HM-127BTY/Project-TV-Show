@@ -1,8 +1,12 @@
 import { fetchData } from "./api.js";
 import { selectShow } from "./selectShow.js";
 function setup() {
+  const root = document.getElementById("root");
+  root.textContent =
+    "We are getting the shows ready. Hope the popcorn is ready! 🍿";
   fetchData("https://api.tvmaze.com/shows")
     .then((shows) => {
+      root.replaceChildren();
       selectShow(shows);
     })
     .catch((error) => {
