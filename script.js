@@ -7,7 +7,8 @@ function setup() {
     })
     .catch((error) => {
       console.error(error);
-      alert("Sorry, we couldn't load the shows.");
+      const root = document.getElementById("root");
+      root.textContent = "Sorry, we couldn't load the shows.";
     });
 }
 
