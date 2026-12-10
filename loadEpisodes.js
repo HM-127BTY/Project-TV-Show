@@ -15,6 +15,7 @@ export function loadEpisodes(showId) {
     })
     .catch((error) => {
       console.error(error);
-      alert("Sorry, we couldn't load the episodes.");
+      const root = document.getElementById("root");
+      root.textContent = "Sorry, we couldn't load the episodes.";
     });
 }
