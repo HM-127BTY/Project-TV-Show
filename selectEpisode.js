@@ -23,7 +23,7 @@ export function selectEpisode(episodeList) {
       const filteredEpisode = episodeList.filter((film) => {
         return String(film.id) === selectedValue;
       });
-      makePageForEpisodes(filteredEpisode);
+      makePageForEpisodes(filteredEpisode, episodeList.length);
     }
   };
 }

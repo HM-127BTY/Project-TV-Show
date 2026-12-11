@@ -1,5 +1,7 @@
 import { loadEpisodes } from "./loadEpisodes.js";
 import { makePageForEpisodes } from "./script.js";
+import { makePageForShows } from "./createShowCard.js";
+import { searchShow } from "./searchShow.js";
 
 export function selectShow(showList) {
   const selectShow = document.getElementById("select-show");
@@ -22,6 +24,9 @@ export function selectShow(showList) {
 
     if (selectedValue) {
       loadEpisodes(selectedValue);
+    } else {
+      makePageForShows(showList);
+      searchShow(showList);
     }
   });
 }
