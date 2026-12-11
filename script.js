@@ -1,5 +1,7 @@
 import { fetchData } from "./api.js";
 import { selectShow } from "./selectShow.js";
+import { makePageForShows } from "./createShowCard.js";
+import { searchShow } from "./searchShow.js";
 function setup() {
   const root = document.getElementById("root");
   root.textContent =
@@ -8,6 +10,8 @@ function setup() {
     .then((shows) => {
       root.replaceChildren();
       selectShow(shows);
+      makePageForShows(shows);
+      searchShow(shows);
     })
     .catch((error) => {
       console.error(error);
