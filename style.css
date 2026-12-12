@@ -75,7 +75,7 @@ input {
 .show-card h3:hover {
   background-color: #0a2540;
   color: #e0eaf3;
-  transform: scale(1.05);
+  transform: scale(1.2);
 }
 
 .show-card h3,

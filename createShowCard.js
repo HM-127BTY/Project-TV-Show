@@ -45,6 +45,12 @@ export function createShowCard(show) {
   });
   showCard.appendChild(showButton);
 
+  showImage.addEventListener("click", () => {
+    const selectShow = document.getElementById("select-show");
+    selectShow.value = show.id;
+    loadEpisodes(show.id);
+  });
+
   showTitle.addEventListener("click", () => {
     const selectShow = document.getElementById("select-show");
     selectShow.value = show.id;
