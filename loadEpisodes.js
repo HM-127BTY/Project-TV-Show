@@ -5,6 +5,7 @@ import { selectEpisode } from "./selectEpisode.js";
 
 export function loadEpisodes(showId) {
   const root = document.getElementById("root");
+  document.getElementById("back-to-shows").hidden = false;
   root.textContent =
     "We are finding your shows now, time to get the popcorn ready! 🍿";
   fetchData(`https://api.tvmaze.com/shows/${showId}/episodes`)
