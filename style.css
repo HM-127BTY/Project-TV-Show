@@ -75,6 +75,23 @@ input {
   box-shadow: 0 8px 18px rgba(10, 37, 64, 0.6);
 }
 
+#back-to-shows {
+  background-color: #0a2540;
+  color: #e0eaf3;
+  border: 1px solid #829fba;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#back-to-shows:hover {
+  background-color: #1a4b76;
+  transform: scale(1.05);
+}
+
 .show-card h3:hover {
   background-color: #0a2540;
   color: #e0eaf3;
