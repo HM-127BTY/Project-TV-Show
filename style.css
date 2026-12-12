@@ -25,6 +25,9 @@ header {
   align-items: center;
   justify-content: center;
   gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 select,
@@ -157,10 +160,13 @@ footer {
   flex-wrap: wrap;
   background-color: #0a2540;
   color: #e0eaf3;
-  border-top: 2px solid #829fba;
-  padding: 15px;
-  margin-top: 5px;
+  border-top: 1px solid #829fba;
+  padding: 1.5px;
+  margin-top: 1.5px;
   font-size: 0.95rem;
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
 }
 
 footer a {
