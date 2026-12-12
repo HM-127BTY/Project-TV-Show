@@ -72,11 +72,23 @@ input {
   box-shadow: 0 8px 18px rgba(10, 37, 64, 0.6);
 }
 
+.show-card h3:hover {
+  background-color: #0a2540;
+  color: #e0eaf3;
+  transform: scale(1.05);
+}
+
 .show-card h3,
 .film-card h3 {
   font-size: 1.3rem;
   margin: 10px 0 15px;
   color: #0a2540;
+  cursor: pointer;
+  border: 2px solid #0a2540;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 #root img {
