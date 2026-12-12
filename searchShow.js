@@ -3,6 +3,7 @@ import { makePageForShows } from "./createShowCard.js";
 export function searchShow(showList) {
   const searchBar = document.getElementById("search-episode");
   searchBar.value = "";
+  searchBar.placeholder = "Search shows";
 
   searchBar.oninput = () => {
     const searchInput = searchBar.value.toLowerCase();
