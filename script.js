@@ -7,6 +7,7 @@ function setup() {
   const backToShows = document.getElementById("back-to-shows");
 
   backToShows.hidden = true;
+  document.getElementById("episode-selector-container").hidden = true;
 
   root.textContent =
     "We are getting the shows ready. Hope the popcorn is ready! 🍿";
@@ -26,6 +27,7 @@ function setup() {
         episodeDropdown.value = "all";
 
         backToShows.hidden = true;
+        document.getElementById("episode-selector-container").hidden = true;
       });
     })
     .catch((error) => {
