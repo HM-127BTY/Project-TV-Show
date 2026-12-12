@@ -22,6 +22,8 @@ function setup() {
         searchShow(shows);
         const showDropdown = document.getElementById("select-show");
         showDropdown.value = "";
+        const episodeDropdown = document.getElementById("select-episode");
+        episodeDropdown.value = "all";
 
         backToShows.hidden = true;
       });
